@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zubiya 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #fff;
+        font-size: 1.2rem;
+    }
+
+    .cat {
+        width: 150px;
+        margin: 20px auto;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0); }
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 15px;
+    }
+
+    #noBtn {
+        background: white;
+        color: #ff4d6d;
+    }
+
+    .fullscreen-yes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #ff4d6d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 3rem;
+        z-index: 999;
+        animation: pop 0.5s ease;
+        flex-direction: column;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); }
+        to { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Zubiya 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <img class="cat" id="catImg"
+         src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" />
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 🙈</button>
+    </div>
+</div>
+
+<script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let catImg = document.getElementById("catImg");
+
+    let noClicks = 0;
+    let yesSize = 1;
+
+    const noTexts = [
+        "NO 🙈",
+        "I’ll buy you Dior if you say YES 👀",
+        "Okay fine… Pizza 🍕"
+    ];
+
+    noBtn.addEventListener("click", () => {
+        noClicks++;
+
+        // Change No button text
+        if (noClicks <= noTexts.length) {
+            noBtn.innerText = noTexts[noClicks - 1];
+        }
+
+        // Grow YES button
+        yesSize += 0.4;
+        yesBtn.style.transform = `scale(${yesSize})`;
+
+        // Change cat reaction
+        catImg.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+
+        // Final takeover
+        if (noClicks >= 3) {
+            takeOverYes();
+        }
+    });
+
+    yesBtn.addEventListener("click", takeOverYes);
+
+    function takeOverYes() {
+        const screen = document.createElement("div");
+        screen.className = "fullscreen-yes";
+        screen.innerHTML = `
+            💖 SHE SAID YES 💖
+            <p style="font-size:1.5rem;margin-top:15px;">Best decision ever, Zubiya 🥹🐱</p>
+            <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" style="width:200px;margin-top:20px;">
+        `;
+        document.body.appendChild(screen);
+    }
+</script>
+
+</body>
+</html>
